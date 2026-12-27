@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Art Atlas | Interactive Game Art Style &amp; Craft Reference</title>
+  <meta name="description" content="An open, interactive atlas of game art styles, pinnacle benchmark games, differentiation levers, anti-AI-slop craft guides, and visual lint tools by Gigant Head." />
+  <style>
+    :root {
+      --bg: #13110f;
+      --bg-elev: #1b1815;
+      --bg-card: #211d19;
+      --bg-card-hover: #29241f;
+      --border: #352e27;
+      --border-strong: #4d4237;
+      --ink: #f3ece2;
+      --ink-muted: #b5a99a;
+      --ink-dim: #857a6d;
+      --accent: #d97843;
+      --accent-soft: rgba(217, 120, 67, 0.16);
+      --gold: #e6b86a;
+      --teal: #57a9aa;
+      --teal-soft: rgba(87, 169, 170, 0.15);
+      --danger: #d45d5d;
+      --ok: #6fb27d;
+      --radius: 12px;
+      --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #221c17 0%, var(--bg) 52%);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(19, 17, 15, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    nav a { color: var(--ink-muted); font-weight: 500; }
+    nav a:hover { color: var(--ink); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(230, 184, 106, 0.12);
+      border: 1px solid rgba(230, 184, 106, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      line-height: 1.12;
+      margin: 0 0 16px;
+      max-width: 820px;
+      font-weight: 700;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .stat-pill strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-right: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .sec-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 680px;
+      font-size: 0.96rem;
+    }
+
+    /* Filters & Buttons */
+    .filter-bar, .lab-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button.btn {
+      appearance: none;
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    button.btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    button.btn.active {
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+    button.btn.teal.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--ink);
+    }
+
+    /* Style Explorer Grid */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .style-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .style-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+    .style-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .badge.live {
+      background: rgba(111, 178, 125, 0.14);
+      border-color: rgba(111, 178, 125, 0.4);
+      color: #9ed9a9;
+    }
+    .badge.planned {
+      background: rgba(181, 169, 154, 0.1);
+      color: var(--ink-dim);
+    }
+    .swatch-strip {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .swatch-strip span { flex: 1; }
+    .style-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      margin: 2px 0 0;
+      color: var(--ink);
+    }
+    .style-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .bench-line {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Inspector Drawer */
+    .inspector {
+      margin-top: 22px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .inspector-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin: 0 0 6px;
+    }
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .info-box h4 {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .info-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+    .info-box li { margin-bottom: 6px; }
+    .info-box li strong { color: var(--ink); }
+    .doc-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .doc-link {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .doc-link.secondary {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--ink-muted);
+    }
+    .doc-link:hover { text-decoration: none; filter: brightness(1.12); }
+
+    /* Interactive Canvas Labs */
+    .lab-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .lab-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #100e0c;
+    }
+    canvas.lab-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      cursor: crosshair;
+    }
+    .readout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .readout {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+    .readout-label {
+      color: var(--ink-dim);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .readout-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .lab-note {
+      margin: 12px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Checklist & CLI */
+    .split-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .check-item strong { color: var(--ink); display: block; margin-bottom: 2px; }
+    .score-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cli-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .cli-card h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .cli-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #12100e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #e7dccb;
+      overflow-x: auto;
+    }
+    .cli-box code { white-space: nowrap; }
+
+    footer {
+      padding: 36px 0 54px;
+      color: var(--ink-dim);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-row">
+      <div class="brand">
+        <span class="brand-title">Game Art Atlas</span>
+        <span class="brand-sub">by Gigant Head</span>
+      </div>
+      <nav aria-label="Main sections">
+        <a href="#explorer">Style Explorer</a>
+        <a href="#value-lab">3-Band Value Lab</a>
+        <a href="#shading-lab">Shading &amp; Impact Lab</a>
+        <a href="#checklist">5-Second Checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="eyebrow">Open Visual Craft Reference | v1</span>
+      <h1>Make games look handcrafted and unmistakable in the first five seconds.</h1>
+      <p class="hero-lead">
+        An interactive encyclopedia of game art styles, pinnacle benchmark games, differentiation levers, anti-AI-slop playbooks, and zero-dependency visual lint tools. Built to help developers move past flat prototypes and generic defaults.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>2</strong> Live Style Guides (2D &amp; 3D)</div>
+        <div class="stat-pill"><strong>6</strong> Planned Styles on Roadmap</div>
+        <div class="stat-pill"><strong>2</strong> Zero-Dependency CLI Linters</div>
+        <div class="stat-pill"><strong>2</strong> Live Canvas Craft Labs</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: STYLE EXPLORER -->
+    <section id="explorer">
+      <div class="sec-head">
+        <div>
+          <h2>Style Explorer</h2>
+          <p class="sec-desc">Filter by dimension or status, then select any style card to inspect its pinnacle benchmarks, 5-second visual DNA, and differentiation recipes.</p>
+        </div>
+        <div class="filter-bar" id="style-filters" role="group" aria-label="Filter art styles">
+          <button class="btn active" data-filter="all">All (8)</button>
+          <button class="btn" data-filter="2D">2D</button>
+          <button class="btn" data-filter="3D">3D</button>
+          <button class="btn" data-filter="live">Live Guides</button>
+          <button class="btn" data-filter="planned">Planned</button>
+        </div>
+      </div>
+
+      <div class="style-grid" id="style-grid"></div>
+      <div class="inspector" id="style-inspector" aria-live="polite"></div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE LAB 1 -->
+    <section id="value-lab">
+      <div class="sec-head">
+        <div>
+          <h2>Lab 1: 3-Band Value Hierarchy &amp; Grayscale Squint Inspector</h2>
+          <p class="sec-desc">Senior art directors judge readability in grayscale first. Toggle between muddy default values and disciplined 3-band value separation, then switch on Grayscale Squint Mode.</p>
+        </div>
+      </div>
+
+      <div class="lab-panel">
+        <div class="lab-toolbar">
+          <div class="lab-controls">
+            <button class="btn" id="btn-val-slop">AI Slop Mud</button>
+            <button class="btn active" id="btn-val-craft">Studio 3-Band Craft</button>
+          </div>
+          <div class="lab-controls">
+            <button class="btn teal" id="btn-val-gray">Grayscale Squint: OFF</button>
+          </div>
+        </div>
+        <div class="canvas-frame">
+          <canvas class="lab-canvas" id="canvas-value" aria-label="3-Band Value Hierarchy Interactive Canvas"></canvas>
+        </div>
+        <div class="readout-row" id="value-readouts">
+          <div class="readout">
+            <span class="readout-label">Band 1: Background</span>
+            <span class="readout-val" id="ro-bg">18% lum</span>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Band 2: Midground Targets</span>
+            <span class="readout-val" id="ro-mid">52% lum</span>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Band 3: Actors &amp; Telegraphs</span>
+            <span class="readout-val" id="ro-fg">94% lum</span>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Squint Verdict</span>
+            <span class="readout-val" id="ro-verdict">PASS (Clear Separation)</span>
+          </div>
+        </div>
+        <p class="lab-note" id="value-note">
+          In Studio 3-Band Craft, the background stays quiet (15 to 26% luminance), midground targets sit in a tactile middle band (42 to 64%), and active gameplay actors plus hit telegraphs claim the top band (88 to 100%).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE LAB 2 -->
+    <section id="shading-lab">
+      <div class="sec-head">
+        <div>
+          <h2>Lab 2: Stylized Shading &amp; Impact Choreography Sandbox</h2>
+          <p class="sec-desc">Click anywhere on the canvas to launch a strike. Compare how flat plastic defaults feel against Cel-Shaded NPR and Hand-Painted Warm Atelier with hitstop, squash recoil, and directional debris.</p>
+        </div>
+      </div>
+
+      <div class="lab-panel">
+        <div class="lab-toolbar">
+          <div class="lab-controls" id="shading-modes">
+            <button class="btn" data-mode="plastic">Flat / Plastic Default</button>
+            <button class="btn active" data-mode="npr">Cel-Shaded NPR (Wind Waker / Ink)</button>
+            <button class="btn" data-mode="atelier">Hand-Painted Warm Atelier</button>
+          </div>
+          <div class="lab-controls">
+            <button class="btn" id="btn-trigger-hit">Trigger Strike</button>
+            <button class="btn" id="btn-clear-scars">Clear Scars</button>
+            <button class="btn teal" id="btn-reduced-fx">Reduced FX: OFF</button>
+          </div>
+        </div>
+        <div class="canvas-frame">
+          <canvas class="lab-canvas" id="canvas-shading" aria-label="Stylized Shading and Impact Choreography Sandbox"></canvas>
+        </div>
+        <p class="lab-note" id="shading-note">
+          Cel-Shaded NPR mode: crisp 2-band terminator, cool cobalt shadow hue shift, subtle Ben-Day halftone inside the shadow band, selective deep blue-black ink outline, stepped recoil timing, and hard-cutout graphic bursts.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CHECKLIST & CLI -->
+    <section id="checklist">
+      <div class="sec-head">
+        <div>
+          <h2>5-Second Professional Checklist &amp; CLI Lint Quick-Start</h2>
+          <p class="sec-desc">Run this pre-ship check on every visual pass. Combine automated static lint with a blind before/after screenshot review at both desktop and phone size.</p>
+        </div>
+        <div class="score-pill" id="checklist-score">0 / 8 Checked</div>
+      </div>
+
+      <div class="split-two">
+        <div class="check-list" id="check-list"></div>
+
+        <div>
+          <div class="cli-card">
+            <h4>Stylized 3D (Three.js / WebGL) Static Linter</h4>
+            <p class="sec-desc" style="margin-bottom:10px;">Catches linear toon ramps, leftover PBR materials, gray/black shadows, unclamped outlines, ACES color crush, and unclamped frame deltas.</p>
+            <div class="cli-box">
+              <code id="cmd-npr">node tools/npr_visual_lint.mjs path/to/game</code>
+              <button class="btn" data-copy="cmd-npr">Copy</button>
+            </div>
+          </div>
+
+          <div class="cli-card">
+            <h4>Handcrafted 2D HTML5 Canvas Static Linter</h4>
+            <p class="sec-desc" style="margin-bottom:10px;">Catches low DPR clamps (&lt; 2x), heavy shadowBlur neon halos, uncontained neon hexes, bare system fonts, and uncached loop gradients.</p>
+            <div class="cli-box">
+              <code id="cmd-c2d">node tools/canvas2d_visual_lint.mjs path/to/game</code>
+              <button class="btn" data-copy="cmd-c2d">Copy</button>
+            </div>
+          </div>
+
+          <div class="cli-card">
+            <h4>Core Playbooks &amp; Contribution Template</h4>
+            <div class="doc-links" style="margin-top:8px;">
+              <a class="doc-link secondary" href="guides/ai-visual-iteration-playbook.md">AI Visual Iteration Playbook</a>
+              <a class="doc-link secondary" href="guides/game-feel-and-visual-feedback.md">Game Feel &amp; Feedback</a>
+              <a class="doc-link secondary" href="styles/STYLE-TEMPLATE.md">New Style Template</a>
+              <a class="doc-link secondary" href="tools/README.md">Tools README</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div><strong>Game Art Atlas</strong> | Open visual craft repository by Gigant Head (MIT License)</div>
+    <div>Zero build step. Open <code>index.html</code> locally or host directly on GitHub Pages.</div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+         1. STYLE EXPLORER DATA
+         ======================== */
+      var STYLES = [
+        {
+          id: "stylized-npr-3d",
+          name: "Stylized NPR 3D",
+          dimension: "3D",
+          status: "live",
+          tagline: "Hard cel-shaded ramps, hue-shifted cool shadows, selective ink hulls, and stepped cartoon timing.",
+          swatches: ["#1b2433", "#2d6a82", "#57a9aa", "#e6b86a", "#f5ebd6"],
+          benchmarks: [
+            "The Legend of Zelda: The Wind Waker (hard 2-band ramp, cool shadows, planar VFX, dual-layer foam)",
+            "Cuphead in 3D (selective ink silhouettes, subtle Ben-Day shadow halftones, stepped squash timing)",
+            "Guilty Gear Xrd / Strive (distance-clamped outlines, crisp Fresnel rims, zero-tween pose snaps)",
+            "Breath of the Wild, Hi-Fi Rush & Sable (3-band landscape options, graphic impact bursts, screen-space crease ink)"
+          ],
+          dna: [
+            "Value Architecture: Bold 2- or 3-band value grouping so silhouettes read cleanly at camera distance.",
+            "Color Script: Hue-shifted cobalt/teal shadows and warm sunlit highlights; never neutral gray or black shadows.",
+            "Edge Language: Inverted-hull ink outlines only on hero actors and interactive props, clamped by distance.",
+            "Motion Cadence: Stepped key poses (12 to 15 fps feel) paired with squash-and-stretch springs."
+          ],
+          differentiation: [
+            "Swap the surface medium: painterly gouache timber, ceramic glaze, or sun-bleached plaster instead of generic flat plastic.",
+            "Shift the shadow temperature: indigo/plum shadows for dusk worlds, teal shadows for coastal sunlit worlds.",
+            "Keep outlines selective: let background cliffs breathe without ink so hero silhouettes pop immediately."
+          ],
+          antiSlop: [
+            "Linear filtering or mipmaps on toon gradientMap (creates blurry plastic terminators).",
+            "Leftover MeshStandardMaterial / MeshPhysicalMaterial mixed into a cel-shaded scene.",
+            "ACESFilmicToneMapping crushing saturated stylized colors toward muddy beige."
+          ],
+          links: [
+            { label: "Read Full 3D NPR Guide", href: "styles/stylized-npr-3d.md", primary: true },
+            { label: "NPR Visual Linter", href: "tools/npr_visual_lint.mjs", primary: false },
+            { label: "Blind A/B Critic Rubric", href: "tools/npr-critic-rubric.md", primary: false }
+          ]
+        },
+        {
+          id: "handcrafted-2d-canvas",
+          name: "Handcrafted 2D Canvas",
+          dimension: "2D",
+          status: "live",
+          tagline: "3-band value separation, pre-baked tactile atlases, warm quarter-res bloom, and crisp 2x native DPR.",
+          swatches: ["#1a1715", "#3b322b", "#8a5a44", "#d97843", "#f6ebd9"],
+          benchmarks: [
+            "Hades & Bastion (strict 3-band value architecture, rich painterly midgrounds, unmistakable combat telegraphs)",
+            "Okami & Nine Sols (sumi-e brushwork restraint, paper grain texture, deliberate negative space)",
+            "Balatro & Shatter (tactile recoil springs, hitstop micro-pauses, crisp kinetic debris and audio-visual punch)"
+          ],
+          dna: [
+            "Value Architecture: Quiet background (15 to 26% lum), tactile midground (42 to 64%), blazing actors/telegraphs (88 to 100%).",
+            "Lighting & Bloom: Warm offscreen quarter-res additive bloom instead of smeared ctx.shadowBlur neon halos.",
+            "Surface Craft: Pre-baked offscreen sprite/tile atlases with beveled rims, subtle grain, and unified directional drop shadows.",
+            "Typography & HUD: Bundled open-licensed display font with tabular numerals and diegetic physical framing."
+          ],
+          differentiation: [
+            "Anchor every visual decision to one physical craft medium (porcelain kiln, woodblock print, brass instrument, parchment).",
+            "Leave persistent low-contrast battle scars (scorch marks, ink splatters, ceramic dust) that tell the story of a run.",
+            "Lock the palette to 3 or 4 bounded material families and reserve one warm accent strictly for critical gameplay states."
+          ],
+          antiSlop: [
+            "Clamping devicePixelRatio to 1.0x or 1.5x (looks soft and blurry on every modern laptop and phone).",
+            "Using ctx.shadowBlur >= 14 with #00ffff or #ff00ff neon hexes on dark backgrounds.", // c2d-lint-ok: C2D-03 documentation example
+            "Bare system fallback fonts (Georgia, Arial, Times New Roman) in scoreboards and title banners."
+          ],
+          links: [
+            { label: "Read Full 2D Canvas Guide", href: "styles/handcrafted-2d-canvas.md", primary: true },
+            { label: "2D Canvas Linter", href: "tools/canvas2d_visual_lint.mjs", primary: false },
+            { label: "5-Second Critic Rubric", href: "tools/canvas2d-critic-rubric.md", primary: false }
+          ]
+        },
+        {
+          id: "high-bit-pixel-art",
+          name: "Modern High-Bit Pixel Art",
+          dimension: "2D",
+          status: "planned",
+          tagline: "Hue-shifted pixel clusters, strict texel grid discipline, and dynamic 2D lighting without mud.",
+          swatches: ["#181425", "#3e2731", "#b86f50", "#feae34", "#fee761"],
+          benchmarks: [
+            "Celeste (silhouette clarity, expressive squash frames, readable hazard contrast)",
+            "Eastward & Sea of Stars (warm atmospheric 2D lighting and rich tile cluster craft)",
+            "Hyper Light Drifter & Blasphemous (bold limited palettes and monumental framing)"
+          ],
+          dna: [
+            "Strict pixel grid lock: zero mixels (never mix rotated high-res UI or uneven pixel scales).",
+            "Hue-shifted color ramps: shadows shift cooler/richer, highlights shift warmer.",
+            "Readable cluster economy: avoid noisy single-pixel dithering on moving gameplay actors."
+          ],
+          differentiation: [
+            "Choose a bespoke indexed palette (16 to 32 colors) tied to a specific climate or ink print tradition.",
+            "Combine crisp low-res sprites with subtle volumetric light shafts or layered parallax skies."
+          ],
+          antiSlop: [
+            "AI-generated faux pixel art with inconsistent pixel sizes and blurry anti-aliased edges.",
+            "Over-lit bloom layers that wash out crisp silhouette readability."
+          ],
+          links: [
+            { label: "View Roadmap Entry", href: "styles/ROADMAP.md", primary: true },
+            { label: "Contribute Using Template", href: "styles/STYLE-TEMPLATE.md", primary: false }
+          ]
+        },
+        {
+          id: "retro-ps1-3d",
+          name: "Low-Poly PS1 / N64 Retro 3D",
+          dimension: "3D",
+          status: "planned",
+          tagline: "Crisp nearest-neighbor low-res textures, baked vertex-color lighting, and bold low-poly silhouettes.",
+          swatches: ["#1e2229", "#47525e", "#8f6d52", "#c99b66", "#dfd8c8"],
+          benchmarks: [
+            "Signalis & Crow Country (deliberate retro resolution paired with razor-sharp modern art direction)",
+            "A Short Hike (warm storybook palette and playful crisp pixelation)",
+            "Pseudoregalia (readable low-poly movement spaces and silhouette economy)"
+          ],
+          dna: [
+            "Nearest-neighbor texture filtering with deliberate low-resolution pixel density.",
+            "Vertex-color ambient occlusion and directional fog to sculpt depth cheaply.",
+            "Clean geometric silhouettes that read clearly even at 320p to 480p internal resolution."
+          ],
+          differentiation: [
+            "Pair retro geometry with sunlit storybook or pastel palettes instead of default gritty horror brown.",
+            "Keep camera feel, frame pacing (60 fps), and UI typography crisp and modern."
+          ],
+          antiSlop: [
+            "Slapping a heavy CRT/VHS filter over unlit untextured primitives and calling it retro.",
+            "Unreadable dark fog that hides navigation affordances."
+          ],
+          links: [
+            { label: "View Roadmap Entry", href: "styles/ROADMAP.md", primary: true },
+            { label: "Contribute Using Template", href: "styles/STYLE-TEMPLATE.md", primary: false }
+          ]
+        },
+        {
+          id: "painted-isometric",
+          name: "Painted Isometric Diorama",
+          dimension: "3D",
+          status: "planned",
+          tagline: "Miniature architectural framing, low-FOV orthographic clarity, and warm tactile bounce light.",
+          swatches: ["#262322", "#594a42", "#9e7b60", "#d4a373", "#faedcd"],
+          benchmarks: [
+            "Disco Elysium (oil-painted brushwork and moody directional light)",
+            "Tunic & Death's Door (crisp miniature readability, warm sunlight, clear foreground/background separation)",
+            "Monument Valley (architectural geometry and serene color scripts)"
+          ],
+          dna: [
+            "Low-FOV or orthographic framing that turns every screen into a curated miniature diorama.",
+            "Strong directional key sun with warm bounce fill and soft grounded contact shadows.",
+            "Tactile material contrast between matte stone, warm timber, and reflective water."
+          ],
+          differentiation: [
+            "Use architectural cutaways and floating diorama edges to frame compact levels like museum pieces.",
+            "Establish one unmistakable light direction that casts storytelling shadows across the floor."
+          ],
+          antiSlop: [
+            "Flat ambient lighting with zero directional shadow anchoring (everything looks like it floats).",
+            "Cluttered micro-props that compete with walkable path readability."
+          ],
+          links: [
+            { label: "View Roadmap Entry", href: "styles/ROADMAP.md", primary: true },
+            { label: "Contribute Using Template", href: "styles/STYLE-TEMPLATE.md", primary: false }
+          ]
+        },
+        {
+          id: "comic-halftone-3d",
+          name: "Comic Book / Halftone Ink 3D",
+          dimension: "3D",
+          status: "planned",
+          tagline: "Screen-space depth/normal crease ink, hatched shadows, Ben-Day screentones, and graphic VFX.",
+          swatches: ["#14151a", "#2e4057", "#d1495b", "#edae49", "#f4f1de"],
+          benchmarks: [
+            "Hi-Fi Rush (bold graphic impact bursts, clean comic shading, rhythm-locked animation snaps)",
+            "Sable (Moebius ligne claire pastel fills with crisp depth/normal ink lines)",
+            "Jet Set Radio (high-energy cel contrast and expressive urban color scripts)"
+          ],
+          dna: [
+            "Depth and view-normal edge detection tuned to avoid noisy interior clutter.",
+            "Shadow zones stylized with hatching or Ben-Day halftone dots instead of murky gradients.",
+            "Stepped animation on 2s and 3s with graphic impact frames."
+          ],
+          differentiation: [
+            "Choose a specific comic school: European ligne claire pastels, Japanese manga screentone, or bold pulp ink.",
+            "Keep ink color tinted to the scene mood (deep plum, navy, or warm sepia) rather than harsh #000000."
+          ],
+          antiSlop: [
+            "Noisy full-screen edge filters that turn distant foliage into a black static mess.",
+            "Unmotivated halftone patterns plastered uniformly over lit areas."
+          ],
+          links: [
+            { label: "View Roadmap Entry", href: "styles/ROADMAP.md", primary: true },
+            { label: "Contribute Using Template", href: "styles/STYLE-TEMPLATE.md", primary: false }
+          ]
+        },
+        {
+          id: "claymation-craft",
+          name: "Tactile Claymation & Stop-Motion",
+          dimension: "3D",
+          status: "planned",
+          tagline: "Hand-sculpted micro-imperfections, warm miniature studio lighting, and 12 to 15 fps motion cadence.",
+          swatches: ["#2b211e", "#6b4c3b", "#b87a58", "#d9b382", "#efe5d5"],
+          benchmarks: [
+            "The Midnight Walk & Harold Halibut (authentic handcrafted material scale and practical lighting)",
+            "Yoshi's Crafted World & Lumino City (joyful mixed-media diorama craft)",
+            "Hylics 2 (unmistakable surreal clay silhouette identity)"
+          ],
+          dna: [
+            "Subtle surface roughness, thumbprint/tool-mark micro-normals, and warm matte subsurface feel.",
+            "Miniature macro lighting with warm practical key lights and gentle depth of field.",
+            "Stepped 12 to 15 fps character motion contrasting against smooth 60 fps camera control."
+          ],
+          differentiation: [
+            "Combine two unexpected physical craft materials (e.g., matte terracotta + stitched felt + brass wire).",
+            "Keep interactive actors slightly brighter and cleaner than textured diorama backdrops."
+          ],
+          antiSlop: [
+            "Over-glossy procedural clay shaders that read like wet plastic instead of matte sculpted earth.",
+            "Excessive blur/DOF that makes gameplay spacing hard to judge."
+          ],
+          links: [
+            { label: "View Roadmap Entry", href: "styles/ROADMAP.md", primary: true },
+            { label: "Contribute Using Template", href: "styles/STYLE-TEMPLATE.md", primary: false }
+          ]
+        },
+        {
+          id: "atmospheric-silhouette",
+          name: "Atmospheric Minimalist Silhouette",
+          dimension: "2D",
+          status: "planned",
+          tagline: "Extreme value economy, multi-plane parallax fog, rim-lit focal actors, and sparse accent color.",
+          swatches: ["#0f1419", "#24323d", "#4c6473", "#9db4c0", "#e88d67"],
+          benchmarks: [
+            "INSIDE & Limbo (masterclass in monochrome depth, fog separation, and focal light cues)",
+            "GRIS (delicate watercolor wash skies paired with crisp architectural silhouettes)",
+            "Alto's Odyssey (warm dusk gradient bands and effortless speed readability)"
+          ],
+          dna: [
+            "5 to 7 distinct parallax value planes stepping cleanly from dark foreground to luminous horizon.",
+            "Zero visual noise on the gameplay plane: silhouettes read instantaneously.",
+            "One single saturated accent hue reserved strictly for player identity or interactive goals."
+          ],
+          differentiation: [
+            "Drive atmosphere through weather and time-of-day sky scripts rather than asset clutter.",
+            "Use subtle rim highlights and drifting dust/ember particles to give silhouettes scale."
+          ],
+          antiSlop: [
+            "Pure black foregrounds with zero rim separation against dark backgrounds.",
+            "Generic stock vector mountain layers with no atmospheric perspective."
+          ],
+          links: [
+            { label: "View Roadmap Entry", href: "styles/ROADMAP.md", primary: true },
+            { label: "Contribute Using Template", href: "styles/STYLE-TEMPLATE.md", primary: false }
+          ]
+        }
+      ];
+
+      var activeFilter = "all";
+      var selectedStyleId = "stylized-npr-3d";
+
+      var gridEl = document.getElementById("style-grid");
+      var inspectorEl = document.getElementById("style-inspector");
+      var filterBar = document.getElementById("style-filters");
+
+      function renderExplorer() {
+        var visible = STYLES.filter(function (s) {
+          if (activeFilter === "all") return true;
+          if (activeFilter === "2D" || activeFilter === "3D") return s.dimension === activeFilter;
+          return s.status === activeFilter;
+        });
+
+        if (!visible.some(function (s) { return s.id === selectedStyleId; }) && visible.length > 0) {
+          selectedStyleId = visible[0].id;
+        }
+
+        gridEl.innerHTML = visible.map(function (s) {
+          var swatchesHtml = s.swatches.map(function (c) {
+            return '<span style="background:' + c + '"></span>';
+          }).join("");
+          var benchShort = s.benchmarks[0].split("(")[0].trim();
+          return (
+            '<article class="style-card' + (s.id === selectedStyleId ? " selected" : "") + '" data-id="' + s.id + '" tabindex="0" role="button">' +
+              '<div class="card-top">' +
+                '<span class="badge">' + s.dimension + '</span>' +
+                '<span class="badge ' + s.status + '">' + (s.status === "live" ? "Live Guide" : "Planned") + '</span>' +
+              '</div>' +
+              '<div class="swatch-strip">' + swatchesHtml + '</div>' +
+              '<h3>' + s.name + '</h3>' +
+              '<p>' + s.tagline + '</p>' +
+              '<div class="bench-line">Benchmark: ' + benchShort + '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        renderInspector();
+      }
+
+      function renderInspector() {
+        var s = STYLES.find(function (x) { return x.id === selectedStyleId; }) || STYLES[0];
+        function listHtml(items) {
+          return "<ul>" + items.map(function (it) { return "<li>" + it + "</li>"; }).join("") + "</ul>";
+        }
+        var linksHtml = s.links.map(function (lnk) {
+          return '<a class="doc-link' + (lnk.primary ? "" : " secondary") + '" href="' + lnk.href + '">' + lnk.label + '</a>';
+        }).join("");
+
+        inspectorEl.innerHTML =
+          '<div class="inspector-head">' +
+            '<div>' +
+              '<h3>' + s.name + '</h3>' +
+              '<p class="sec-desc">' + s.tagline + '</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;align-items:center;">' +
+              '<span class="badge">' + s.dimension + '</span>' +
+              '<span class="badge ' + s.status + '">' + (s.status === "live" ? "Live Guide" : "Roadmap Style") + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="inspector-grid">' +
+            '<div class="info-box"><h4>Pinnacle Benchmarks</h4>' + listHtml(s.benchmarks) + '</div>' +
+            '<div class="info-box"><h4>5-Second Visual DNA</h4>' + listHtml(s.dna) + '</div>' +
+            '<div class="info-box"><h4>Differentiation Levers</h4>' + listHtml(s.differentiation) + '</div>' +
+            '<div class="info-box"><h4>Anti-AI-Slop Red Flags</h4>' + listHtml(s.antiSlop) + '</div>' +
+          '</div>' +
+          '<div class="doc-links">' + linksHtml + '</div>';
+      }
+
+      filterBar.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-filter]");
+        if (!btn) return;
+        activeFilter = btn.getAttribute("data-filter");
+        filterBar.querySelectorAll("button").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderExplorer();
+      });
+
+      gridEl.addEventListener("click", function (e) {
+        var card = e.target.closest(".style-card");
+        if (!card) return;
+        selectedStyleId = card.getAttribute("data-id");
+        renderExplorer();
+      });
+
+      gridEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var card = e.target.closest(".style-card");
+          if (!card) return;
+          e.preventDefault();
+          selectedStyleId = card.getAttribute("data-id");
+          renderExplorer();
+        }
+      });
+
+      renderExplorer();
+
+      /* ========================
+         2. LAB 1: 3-BAND VALUE & GRAYSCALE SQUINT
+         ======================== */
+      var valCanvas = document.getElementById("canvas-value");
+      var valCtx = valCanvas.getContext("2d");
+      var valMode = "craft"; // "craft" | "slop"
+      var valGray = false;
+
+      var btnValSlop = document.getElementById("btn-val-slop");
+      var btnValCraft = document.getElementById("btn-val-craft");
+      var btnValGray = document.getElementById("btn-val-gray");
+      var roBg = document.getElementById("ro-bg");
+      var roMid = document.getElementById("ro-mid");
+      var roFg = document.getElementById("ro-fg");
+      var roVerdict = document.getElementById("ro-verdict");
+      var valNote = document.getElementById("value-note");
+
+      function sizeCanvas(canvas, cssHeight) {
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = canvas.clientWidth || 800;
+        var h = cssHeight;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        var ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        return { w: w, h: h, dpr: dpr };
+      }
+
+      function drawValueLab(t) {
+        var dims = sizeCanvas(valCanvas, 360);
+        var w = dims.w;
+        var h = dims.h;
+        valCtx.save();
+
+        if (valGray) {
+          valCtx.filter = "grayscale(100%) blur(0.6px)";
+        } else {
+          valCtx.filter = "none";
+        }
+
+        if (valMode === "slop") {
+          // Muddy, over-bright noisy background competing directly with gameplay
+          var bgGrad = valCtx.createLinearGradient(0, 0, w, h);
+          bgGrad.addColorStop(0, "#5e6a82");
+          bgGrad.addColorStop(0.5, "#745b87");
+          bgGrad.addColorStop(1, "#4e7a80");
+          valCtx.fillStyle = bgGrad;
+          valCtx.fillRect(0, 0, w, h);
+
+          // Noisy high-contrast background grid clutter
+          valCtx.strokeStyle = "rgba(255,255,255,0.22)";
+          valCtx.lineWidth = 1.5;
+          for (var gx = 0; gx < w; gx += 32) {
+            valCtx.beginPath();
+            valCtx.moveTo(gx, 0);
+            valCtx.lineTo(gx, h);
+            valCtx.stroke();
+          }
+          for (var gy = 0; gy < h; gy += 32) {
+            valCtx.beginPath();
+            valCtx.moveTo(0, gy);
+            valCtx.lineTo(w, gy);
+            valCtx.stroke();
+          }
+
+          // Low-separation flat neon targets with cheap glow
+          var cols = 6;
+          var pad = 42;
+          var gap = 14;
+          var bw = (w - pad * 2 - gap * (cols - 1)) / cols;
+          for (var r = 0; r < 2; r++) {
+            for (var c = 0; c < cols; c++) {
+              var bx = pad + c * (bw + gap);
+              var by = 46 + r * 54;
+              valCtx.fillStyle = (c + r) % 2 === 0 ? "#6c8c9e" : "#8d749c";
+              valCtx.fillRect(bx, by, bw, 36);
+              valCtx.strokeStyle = "#00ffff"; // c2d-lint-ok: C2D-03 intentional AI-slop comparison demo
+              valCtx.lineWidth = 2;
+              valCtx.strokeRect(bx, by, bw, 36);
+            }
+          }
+
+          // Unreadable actor blending into mid-value noise
+          var ax = w * 0.5 + Math.sin(t * 0.0018) * (w * 0.24);
+          var ay = 225 + Math.cos(t * 0.0026) * 28;
+          valCtx.fillStyle = "#59b5c9";
+          valCtx.beginPath();
+          valCtx.arc(ax, ay, 14, 0, Math.PI * 2);
+          valCtx.fill();
+
+          // Flat paddle
+          valCtx.fillStyle = "#7a8da6";
+          valCtx.fillRect(ax - 54, h - 52, 108, 16);
+          valCtx.strokeStyle = "#ff00ff"; // c2d-lint-ok: C2D-03 intentional AI-slop comparison demo
+          valCtx.strokeRect(ax - 54, h - 52, 108, 16);
+        } else {
+          // STUDIO 3-BAND CRAFT
+          // Band 1: Quiet atmospheric background (15-26% lum)
+          var cGrad = valCtx.createLinearGradient(0, 0, 0, h);
+          cGrad.addColorStop(0, "#1d1a18");
+          cGrad.addColorStop(1, "#2a241f");
+          valCtx.fillStyle = cGrad;
+          valCtx.fillRect(0, 0, w, h);
+
+          // Subtle low-contrast architectural arch framing in background
+          valCtx.strokeStyle = "rgba(243, 236, 226, 0.045)";
+          valCtx.lineWidth = 2;
+          valCtx.beginPath();
+          valCtx.arc(w * 0.5, h * 0.95, Math.min(w * 0.44, 340), Math.PI, 0);
+          valCtx.stroke();
+
+          // Band 2: Tactile beveled midground targets (42-64% lum) with unified directional shadow
+          var cols2 = 6;
+          var pad2 = 42;
+          var gap2 = 14;
+          var bw2 = (w - pad2 * 2 - gap2 * (cols2 - 1)) / cols2;
+          for (var r2 = 0; r2 < 2; r2++) {
+            for (var c2 = 0; c2 < cols2; c2++) {
+              var x2 = pad2 + c2 * (bw2 + gap2);
+              var y2 = 46 + r2 * 54;
+              // Grounded directional drop shadow (light top-left)
+              valCtx.fillStyle = "rgba(10, 8, 7, 0.48)";
+              valCtx.fillRect(x2 + 4, y2 + 6, bw2, 36);
+
+              // Ceramic tile body
+              valCtx.fillStyle = (c2 + r2) % 2 === 0 ? "#8a5a44" : "#6d7f7c";
+              valCtx.fillRect(x2, y2, bw2, 36);
+
+              // Top warm bevel highlight
+              valCtx.fillStyle = "rgba(248, 236, 218, 0.28)";
+              valCtx.fillRect(x2, y2, bw2, 4);
+
+              // Bottom shadow lip
+              valCtx.fillStyle = "rgba(18, 14, 12, 0.34)";
+              valCtx.fillRect(x2, y2 + 31, bw2, 5);
+            }
+          }
+
+          // Band 3: High-luminance hero actor & telegraph (88-100% lum)
+          var ax2 = w * 0.5 + Math.sin(t * 0.0018) * (w * 0.24);
+          var ay2 = 225 + Math.cos(t * 0.0026) * 28;
+
+          // Warm subtle soft halo (radial gradient, not heavy shadowBlur)
+          var halo = valCtx.createRadialGradient(ax2, ay2, 4, ax2, ay2, 36);
+          halo.addColorStop(0, "rgba(246, 226, 178, 0.42)");
+          halo.addColorStop(1, "rgba(246, 226, 178, 0)");
+          valCtx.fillStyle = halo;
+          valCtx.beginPath();
+          valCtx.arc(ax2, ay2, 36, 0, Math.PI * 2);
+          valCtx.fill();
+
+          // Tapered motion ribbon
+          valCtx.strokeStyle = "rgba(245, 228, 186, 0.36)";
+          valCtx.lineWidth = 6;
+          valCtx.lineCap = "round";
+          valCtx.beginPath();
+          valCtx.moveTo(ax2 - Math.cos(t * 0.0018) * 34, ay2 + Math.sin(t * 0.0026) * 14);
+          valCtx.lineTo(ax2, ay2);
+          valCtx.stroke();
+
+          // Crisp Band 3 core orb
+          valCtx.fillStyle = "#fbf4e6";
+          valCtx.beginPath();
+          valCtx.arc(ax2, ay2, 13, 0, Math.PI * 2);
+          valCtx.fill();
+          valCtx.strokeStyle = "#d97843";
+          valCtx.lineWidth = 2.5;
+          valCtx.stroke();
+
+          // Grounded Band 3 player bar
+          valCtx.fillStyle = "rgba(8, 6, 5, 0.55)";
+          valCtx.fillRect(ax2 - 52, h - 46, 110, 16);
+          valCtx.fillStyle = "#f2e5ce";
+          valCtx.fillRect(ax2 - 56, h - 52, 112, 16);
+          valCtx.fillStyle = "#d97843";
+          valCtx.fillRect(ax2 - 56, h - 52, 112, 4);
+        }
+
+        valCtx.restore();
+
+        // Crisp non-filtered corner label
+        valCtx.fillStyle = "rgba(18, 15, 13, 0.78)";
+        valCtx.fillRect(14, 14, 240, 26);
+        valCtx.fillStyle = "#f3ece2";
+        valCtx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        valCtx.fillText(
+          (valMode === "craft" ? "STUDIO 3-BAND CRAFT" : "AI SLOP MUD") + (valGray ? " | GRAYSCALE SQUINT" : ""),
+          24,
+          31
+        );
+      }
+
+      function syncValueUI() {
+        btnValSlop.classList.toggle("active", valMode === "slop");
+        btnValCraft.classList.toggle("active", valMode === "craft");
+        btnValGray.classList.toggle("active", valGray);
+        btnValGray.textContent = "Grayscale Squint: " + (valGray ? "ON" : "OFF");
+
+        if (valMode === "slop") {
+          roBg.textContent = "46% lum (Too Loud)";
+          roMid.textContent = "51% lum (Blends In)";
+          roFg.textContent = "58% lum (Lost)";
+          roVerdict.textContent = "FAIL (Value Collapse)";
+          roVerdict.style.color = "#e07a7a";
+          valNote.textContent = "In AI Slop Mud, background, targets, and the moving actor all cluster near 46 to 58% luminance. Turn on Grayscale Squint Mode and the scene flattens into unreadable noise.";
+        } else {
+          roBg.textContent = "18% lum (Quiet)";
+          roMid.textContent = "52% lum (Tactile)";
+          roFg.textContent = "94% lum (Unmistakable)";
+          roVerdict.textContent = "PASS (Clear Separation)";
+          roVerdict.style.color = "#9ed9a9";
+          valNote.textContent = "In Studio 3-Band Craft, the background stays quiet (15 to 26% luminance), midground targets sit in a tactile middle band (42 to 64%), and active gameplay actors plus hit telegraphs claim the top band (88 to 100%).";
+        }
+      }
+
+      btnValSlop.addEventListener("click", function () { valMode = "slop"; syncValueUI(); });
+      btnValCraft.addEventListener("click", function () { valMode = "craft"; syncValueUI(); });
+      btnValGray.addEventListener("click", function () { valGray = !valGray; syncValueUI(); });
+      syncValueUI();
+
+      /* ========================
+         3. LAB 2: SHADING & IMPACT CHOREOGRAPHY
+         ======================== */
+      var shCanvas = document.getElementById("canvas-shading");
+      var shCtx = shCanvas.getContext("2d");
+      var shMode = "npr"; // "plastic" | "npr" | "atelier"
+      var reducedFx = false;
+
+      var shadingModesEl = document.getElementById("shading-modes");
+      var shadingNoteEl = document.getElementById("shading-note");
+      var btnTriggerHit = document.getElementById("btn-trigger-hit");
+      var btnClearScars = document.getElementById("btn-clear-scars");
+      var btnReducedFx = document.getElementById("btn-reduced-fx");
+
+      var shState = {
+        hitstop: 0,
+        shake: 0,
+        squash: 0,
+        squashVel: 0,
+        flash: 0,
+        stepClock: 0,
+        particles: [],
+        scars: [],
+        trails: []
+      };
+
+      function spawnStrike(tx, ty) {
+        var dims = sizeCanvas(shCanvas, 360);
+        var cx = tx != null ? tx : dims.w * 0.5;
+        var cy = ty != null ? ty : dims.h * 0.5;
+
+        // Add trail from bottom-left launcher to impact point
+        shState.trails.push({
+          x0: dims.w * 0.14,
+          y0: dims.h * 0.82,
+          x1: cx,
+          y1: cy,
+          life: 1.0
+        });
+
+        // Persistent battle scar
+        if (shState.scars.length > 18) shState.scars.shift();
+        shState.scars.push({
+          x: cx + (Math.random() - 0.5) * 18,
+          y: cy + 36 + (Math.random() - 0.5) * 14,
+          r: 10 + Math.random() * 14,
+          rot: Math.random() * Math.PI
+        });
+
+        if (shMode === "plastic") {
+          // Flat default: no hitstop, stiff pop, generic cyan dots
+          shState.flash = 0.5;
+          for (var i = 0; i < 12; i++) {
+            var ang = Math.random() * Math.PI * 2;
+            var spd = 70 + Math.random() * 120;
+            shState.particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              size: 4 + Math.random() * 4,
+              life: 0.55, maxLife: 0.55,
+              kind: "dot", rot: 0, vrot: 0
+            });
+          }
+        } else {
+          // Studio choreography: hitstop + damped squash spring + directional shards
+          shState.hitstop = reducedFx ? 0 : 0.055;
+          shState.shake = reducedFx ? 0 : 7;
+          shState.squash = 0.28;
+          shState.squashVel = -1.6;
+          shState.flash = 1.0;
+
+          var count = shMode === "npr" ? 14 : 18;
+          for (var j = 0; j < count; j++) {
+            var a2 = -Math.PI * 0.9 + Math.random() * Math.PI * 1.4;
+            var sp2 = 90 + Math.random() * 210;
+            shState.particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(a2) * sp2,
+              vy: Math.sin(a2) * sp2 - 45,
+              size: 5 + Math.random() * 8,
+              life: 0.65 + Math.random() * 0.35,
+              maxLife: 1.0,
+              kind: shMode === "npr" ? "cutout" : "shard",
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 9
+            });
+          }
+        }
+      }
+
+      function updateShading(dt) {
+        if (shState.hitstop > 0) {
+          shState.hitstop = Math.max(0, shState.hitstop - dt);
+          return;
+        }
+        shState.stepClock += dt;
+        shState.shake = Math.max(0, shState.shake - dt * 28);
+        shState.flash = Math.max(0, shState.flash - dt * 4.5);
+
+        // Damped spring for squash-and-stretch recoil
+        var k = 190;
+        var damp = 14;
+        var acc = -k * shState.squash - damp * shState.squashVel;
+        shState.squashVel += acc * dt;
+        shState.squash += shState.squashVel * dt;
+
+        for (var i = shState.particles.length - 1; i >= 0; i--) {
+          var p = shState.particles[i];
+          p.life -= dt;
+          if (p.life <= 0) {
+            shState.particles.splice(i, 1);
+            continue;
+          }
+          p.vy += 320 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+        }
+
+        for (var j = shState.trails.length - 1; j >= 0; j--) {
+          shState.trails[j].life -= dt * 3.2;
+          if (shState.trails[j].life <= 0) shState.trails.splice(j, 1);
+        }
+      }
+
+      function drawShadingLab() {
+        var dims = sizeCanvas(shCanvas, 360);
+        var w = dims.w;
+        var h = dims.h;
+        var cx = w * 0.5;
+        var cy = h * 0.48;
+
+        shCtx.save();
+        if (shState.shake > 0.2 && !reducedFx) {
+          shCtx.translate((Math.random() - 0.5) * shState.shake, (Math.random() - 0.5) * shState.shake);
+        }
+
+        // Background per mode
+        if (shMode === "plastic") {
+          shCtx.fillStyle = "#2b2f38";
+          shCtx.fillRect(0, 0, w, h);
+        } else if (shMode === "npr") {
+          var sky = shCtx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, "#1d3847");
+          sky.addColorStop(0.62, "#2f6b7d");
+          sky.addColorStop(1, "#224d5c");
+          shCtx.fillStyle = sky;
+          shCtx.fillRect(0, 0, w, h);
+
+          // Graphic sunlit horizon band
+          shCtx.fillStyle = "#3f8794";
+          shCtx.fillRect(0, h * 0.62, w, h * 0.38);
+          shCtx.fillStyle = "rgba(246, 238, 218, 0.22)";
+          shCtx.fillRect(0, h * 0.62, w, 4);
+        } else {
+          var atBg = shCtx.createRadialGradient(cx, cy - 20, 20, cx, cy, w * 0.65);
+          atBg.addColorStop(0, "#2d241d");
+          atBg.addColorStop(1, "#161210");
+          shCtx.fillStyle = atBg;
+          shCtx.fillRect(0, 0, w, h);
+        }
+
+        // Persistent battle scars on ground
+        for (var sIdx = 0; sIdx < shState.scars.length; sIdx++) {
+          var sc = shState.scars[sIdx];
+          shCtx.save();
+          shCtx.translate(sc.x, sc.y);
+          shCtx.rotate(sc.rot);
+          shCtx.fillStyle = shMode === "npr" ? "rgba(24, 42, 62, 0.32)" : "rgba(15, 11, 9, 0.38)";
+          shCtx.beginPath();
+          shCtx.ellipse(0, 0, sc.r * 1.3, sc.r * 0.45, 0, 0, Math.PI * 2);
+          shCtx.fill();
+          shCtx.restore();
+        }
+
+        // Tapered strike trails
+        for (var tIdx = 0; tIdx < shState.trails.length; tIdx++) {
+          var tr = shState.trails[tIdx];
+          shCtx.save();
+          shCtx.strokeStyle = shMode === "plastic"
+            ? "rgba(0, 255, 255, " + (tr.life * 0.6) + ")"
+            : "rgba(246, 224, 174, " + (tr.life * 0.85) + ")";
+          shCtx.lineWidth = Math.max(1, tr.life * 8);
+          shCtx.lineCap = "round";
+          shCtx.beginPath();
+          shCtx.moveTo(tr.x0, tr.y0);
+          shCtx.lineTo(tr.x1, tr.y1);
+          shCtx.stroke();
+          shCtx.restore();
+        }
+
+        // Ground contact shadow under centerpiece artifact
+        var squashStep = shMode === "npr"
+          ? Math.round(shState.squash * 8) / 8 // stepped cartoon timing feel
+          : shState.squash;
+        var sx = 1 + squashStep;
+        var sy = 1 - squashStep * 0.85;
+
+        shCtx.fillStyle = shMode === "npr" ? "rgba(22, 42, 68, 0.55)" : "rgba(10, 8, 7, 0.52)";
+        shCtx.beginPath();
+        shCtx.ellipse(cx + 6, cy + 78, 66 * sx, 16, 0, 0, Math.PI * 2);
+        shCtx.fill();
+
+        // Centerpiece artifact
+        shCtx.save();
+        shCtx.translate(cx, cy);
+        shCtx.scale(sx, sy);
+        var R = 64;
+
+        if (shMode === "plastic") {
+          // Generic smooth gray-shaded plastic sphere
+          var pGrad = shCtx.createRadialGradient(-22, -22, 6, 0, 0, R);
+          pGrad.addColorStop(0, "#ffffff");
+          pGrad.addColorStop(0.35, "#8f98a6");
+          pGrad.addColorStop(1, "#2a2d33");
+          shCtx.fillStyle = pGrad;
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R, 0, Math.PI * 2);
+          shCtx.fill();
+        } else if (shMode === "npr") {
+          // Cel-Shaded NPR: 2-band hard terminator + cool cobalt shadow + halftone + warm rim + ink hull
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R, 0, Math.PI * 2);
+          shCtx.fillStyle = "#e6b86a"; // Warm lit band
+          shCtx.fill();
+
+          shCtx.save();
+          shCtx.clip();
+          // Hard shadow band (cool cobalt/teal shift, never gray)
+          shCtx.fillStyle = "#2d5c78";
+          shCtx.beginPath();
+          shCtx.arc(26, 22, R * 1.05, 0, Math.PI * 2);
+          shCtx.fill();
+
+          // Subtle Ben-Day halftone dots inside shadow band only
+          if (!reducedFx) {
+            shCtx.fillStyle = "rgba(20, 34, 54, 0.34)";
+            for (var hx = -R; hx <= R; hx += 10) {
+              for (var hy = -R; hy <= R; hy += 10) {
+                var dx = hx - 26;
+                var dy = hy - 22;
+                if (dx * dx + dy * dy < (R * 0.96) * (R * 0.96)) {
+                  shCtx.beginPath();
+                  shCtx.arc(hx, hy, 2.1, 0, Math.PI * 2);
+                  shCtx.fill();
+                }
+              }
+            }
+          }
+
+          // Crisp sunlit specular pill
+          shCtx.fillStyle = "#fbf3e0";
+          shCtx.beginPath();
+          shCtx.ellipse(-24, -24, 15, 8, -0.6, 0, Math.PI * 2);
+          shCtx.fill();
+
+          // Fresnel warm rim on shadow side
+          shCtx.strokeStyle = "rgba(246, 226, 178, 0.55)";
+          shCtx.lineWidth = 4;
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R - 3, 0.25, 1.45);
+          shCtx.stroke();
+          shCtx.restore();
+
+          // Selective deep blue-black ink hull
+          shCtx.strokeStyle = "#1b2433";
+          shCtx.lineWidth = 4.5;
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R, 0, Math.PI * 2);
+          shCtx.stroke();
+        } else {
+          // Hand-Painted Warm Atelier: layered ceramic glaze + warm bloom + carved rim
+          if (!reducedFx) {
+            var bloom = shCtx.createRadialGradient(0, 0, R * 0.6, 0, 0, R * 1.65);
+            bloom.addColorStop(0, "rgba(230, 184, 106, " + (0.22 + shState.flash * 0.25) + ")");
+            bloom.addColorStop(1, "rgba(217, 120, 67, 0)");
+            shCtx.fillStyle = bloom;
+            shCtx.beginPath();
+            shCtx.arc(0, 0, R * 1.65, 0, Math.PI * 2);
+            shCtx.fill();
+          }
+
+          var cGrad2 = shCtx.createRadialGradient(-20, -24, 8, 4, 6, R);
+          cGrad2.addColorStop(0, "#f5e6cf");
+          cGrad2.addColorStop(0.45, "#c97647");
+          cGrad2.addColorStop(0.85, "#6b3828");
+          cGrad2.addColorStop(1, "#38201b");
+          shCtx.fillStyle = cGrad2;
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R, 0, Math.PI * 2);
+          shCtx.fill();
+
+          // Hand-painted ceramic kiln band
+          shCtx.strokeStyle = "rgba(245, 230, 207, 0.55)";
+          shCtx.lineWidth = 3;
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R - 12, -2.5, -0.5);
+          shCtx.stroke();
+
+          // Subtle matte rim edge
+          shCtx.strokeStyle = "#241714";
+          shCtx.lineWidth = 2.5;
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R, 0, Math.PI * 2);
+          shCtx.stroke();
+        }
+
+        // Hit flash overlay
+        if (shState.flash > 0.05 && !reducedFx) {
+          shCtx.fillStyle = "rgba(255, 248, 232, " + (shState.flash * 0.45) + ")";
+          shCtx.beginPath();
+          shCtx.arc(0, 0, R, 0, Math.PI * 2);
+          shCtx.fill();
+        }
+        shCtx.restore();
+
+        // Particles
+        for (var pIdx = 0; pIdx < shState.particles.length; pIdx++) {
+          var pt = shState.particles[pIdx];
+          var alpha = Math.max(0, Math.min(1, pt.life / pt.maxLife));
+          shCtx.save();
+          shCtx.translate(pt.x, pt.y);
+          shCtx.rotate(pt.rot);
+          if (pt.kind === "dot") {
+            shCtx.fillStyle = "rgba(0, 255, 255, " + alpha + ")";
+            shCtx.beginPath();
+            shCtx.arc(0, 0, pt.size, 0, Math.PI * 2);
+            shCtx.fill();
+          } else if (pt.kind === "cutout") {
+            // Hard-alpha graphic Wind Waker / comic shard
+            shCtx.fillStyle = alpha > 0.4 ? "#fbf3e0" : "#e6b86a";
+            shCtx.strokeStyle = "#1b2433";
+            shCtx.lineWidth = 2;
+            shCtx.beginPath();
+            shCtx.moveTo(-pt.size, -pt.size * 0.4);
+            shCtx.lineTo(pt.size, 0);
+            shCtx.lineTo(-pt.size * 0.3, pt.size * 0.7);
+            shCtx.closePath();
+            shCtx.fill();
+            shCtx.stroke();
+          } else {
+            // Ceramic atelier shard
+            shCtx.fillStyle = "rgba(243, 224, 194, " + alpha + ")";
+            shCtx.beginPath();
+            shCtx.moveTo(-pt.size, 0);
+            shCtx.lineTo(0, -pt.size * 0.6);
+            shCtx.lineTo(pt.size, pt.size * 0.2);
+            shCtx.lineTo(-pt.size * 0.2, pt.size * 0.8);
+            shCtx.closePath();
+            shCtx.fill();
+          }
+          shCtx.restore();
+        }
+
+        shCtx.restore();
+
+        // Hint pill
+        shCtx.fillStyle = "rgba(18, 15, 13, 0.76)";
+        shCtx.fillRect(14, 14, 248, 26);
+        shCtx.fillStyle = "#f3ece2";
+        shCtx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        shCtx.fillText("CLICK CANVAS TO STRIKE & TEST IMPACT", 24, 31);
+      }
+
+      var modeNotes = {
+        plastic: "Flat / Plastic Default: smooth gray-shaded sphere, neutral dark gray shadow, zero hitstop, no squash recoil, and generic neon cyan dot particles.",
+        npr: "Cel-Shaded NPR mode: crisp 2-band terminator, cool cobalt shadow hue shift, subtle Ben-Day halftone inside the shadow band, selective deep blue-black ink outline, stepped recoil timing, and hard-cutout graphic bursts.",
+        atelier: "Hand-Painted Warm Atelier mode: layered ceramic glaze values, warm additive bloom (zero shadowBlur), damped squash-and-stretch spring, hitstop freeze frame, directional porcelain shards, and persistent ground scars."
+      };
+
+      shadingModesEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-mode]");
+        if (!btn) return;
+        shMode = btn.getAttribute("data-mode");
+        shadingModesEl.querySelectorAll("button").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        shadingNoteEl.textContent = modeNotes[shMode];
+        spawnStrike();
+      });
+
+      shCanvas.addEventListener("click", function (e) {
+        var rect = shCanvas.getBoundingClientRect();
+        spawnStrike(e.clientX - rect.left, e.clientY - rect.top);
+      });
+      btnTriggerHit.addEventListener("click", function () { spawnStrike(); });
+      btnClearScars.addEventListener("click", function () { shState.scars = []; });
+      btnReducedFx.addEventListener("click", function () {
+        reducedFx = !reducedFx;
+        btnReducedFx.classList.toggle("active", reducedFx);
+        btnReducedFx.textContent = "Reduced FX: " + (reducedFx ? "ON" : "OFF");
+      });
+
+      /* Animation loop with clamped frame delta */
+      var lastTs = performance.now();
+      function frame(ts) {
+        var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+        drawValueLab(ts);
+        updateShading(dt);
+        drawShadingLab();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      /* ========================
+         4. 5-SECOND CHECKLIST & COPY
+         ======================== */
+      var CHECKS = [
+        { title: "Passes the Grayscale Squint Test", desc: "Background, midground, and foreground actors stay clearly separated with all color removed." },
+        { title: "Hue-Shifted Shadows (Zero Muddy Gray)", desc: "Ambient and cast shadows shift cool or warm to harmonize with the key light, never neutral gray/black." },
+        { title: "Native 2x DPR Sharpness", desc: "Canvas or WebGL backing store runs at native devicePixelRatio (at least 2x on Retina) with zero blurry clamps." },
+        { title: "Zero Cheap Neon shadowBlur Slop", desc: "Warm offscreen bloom or pre-baked halos replace heavy ctx.shadowBlur and uncontained #00ffff/#ff00ff hexes." }, // c2d-lint-ok: C2D-03 documentation example
+        { title: "Bespoke Typography & Tabular Numerals", desc: "Bundled open-licensed display font matches the world medium; scoreboards use tabular-nums." },
+        { title: "Grounded Contact Shadows & Scale", desc: "Every actor and prop sits on a unified directional shadow plane so nothing floats." },
+        { title: "Kinetic Impact Choreography", desc: "Hits pair anticipation, crisp hitstop, damped recoil springs, and directional debris." },
+        { title: "Static Lint Clean & 60 fps Pacing", desc: "Zero CLI linter errors and verified 60 fps real-time pacing (p95 <= 16.6 ms) with a Reduced FX comfort toggle." }
+      ];
+
+      var checkListEl = document.getElementById("check-list");
+      var scoreEl = document.getElementById("checklist-score");
+
+      checkListEl.innerHTML = CHECKS.map(function (c, idx) {
+        return (
+          '<label class="check-item">' +
+            '<input type="checkbox" data-idx="' + idx + '" />' +
+            '<span><strong>' + c.title + '</strong>' + c.desc + '</span>' +
+          '</label>'
+        );
+      }).join("");
+
+      function updateScore() {
+        var checked = checkListEl.querySelectorAll("input:checked").length;
+        scoreEl.textContent = checked + " / " + CHECKS.length + (checked === CHECKS.length ? " Studio Ready" : " Checked");
+        scoreEl.style.color = checked === CHECKS.length ? "#9ed9a9" : "#e6b86a";
+      }
+      checkListEl.addEventListener("change", updateScore);
+      updateScore();
+
+      document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-copy");
+          var codeEl = document.getElementById(targetId);
+          if (!codeEl) return;
+          var text = codeEl.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "Copied";
+              setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
