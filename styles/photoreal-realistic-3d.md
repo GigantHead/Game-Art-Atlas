@@ -154,3 +154,32 @@ Measure p50, p95, p99 frame times, worst hitch, and longest missed-frame streak 
 - Capture labeled before/after screenshots and 10-second combat clips at native resolution (always label captures as Playable Build, Scripted Capture, Offline Render, or Concept Art).
 - Run a grayscale squint audit on the busiest melee frame to verify 0.5-second role readability and figure-ground separation.
 - Validate zero-HUD readability by fighting a full wave with all floating text and indicators disabled.
+
+## 7. 3D Character Asset Sourcing, Commercial Licensing & Storefront Disclosure
+
+Sourcing decides both the close-up look and whether a shipped build can be sold worldwide. Treat license territory, redistribution limits, and storefront AI disclosure as production constraints, and re-read the license attached to the exact files you download before those files enter a release build. Licenses change between model versions.
+
+### 7.1 Zero-AI-Disclosure AAA Character Path
+For hero faces and bodies that must survive a close camera, prefer a hand-authored or scanned pipeline over raw generated meshes:
+
+- **Photoreal face and body generators** such as Unreal Engine MetaHuman Creator supply production faces, bodies, and rigs under Epic's engine terms. Confirm the current MetaHuman license before shipping outside Unreal if that ever applies.
+- **Hand-authored or scanned modular armor, clothing, and weapon packs**, plus scanned PBR materials. Epic's permanently free Paragon characters and Quixel Megascans on Fab are strong donors for plate, leather, cloth, and scanned metal, wood, stone, and fabric. Respect trademark rules: do not use the Paragon name in marketing.
+- Assets from this path are not generative-AI outputs, so they do not by themselves require a storefront "Pre-Generated AI" disclosure. Kitbash, retarget, and re-texture them into one material language so donor packs do not read as mixed art styles.
+
+### 7.2 Open-Source Image-to-3D Licensing Traps
+Check territorial clauses before shipping generated 3D meshes globally.
+
+- The Tencent Hunyuan3D 2.0 and 2.1 Community Licenses define the Territory as worldwide excluding the European Union, the United Kingdom, and South Korea. The 2.1 license also says you must not use, reproduce, modify, distribute, or display the Works, or any Output or results of the Works, outside that Territory. That restriction reaches generated 3D outputs, so a worldwide storefront release cannot rely on the community license alone. A separate commercial license from Tencent would be required, and products with more than 1 million monthly active users must request a license even inside the Territory.
+- Prefer permissively licensed alternatives such as Microsoft TRELLIS.2 or TripoSG, commonly published under the MIT license, and still re-check the license of the exact weights, including any bundled image encoder.
+- Use image-to-3D tools strictly for rigid prop or armor high-poly sculpt bases. Expect dense static triangles, no skeleton, no animation, and baked lighting. Retopologize, bake, and re-texture those bases with scanned PBR maps before they ship. Do not use raw generated meshes as final rigged hero bodies.
+- Pure generated outputs can have weak copyright protection on their own. Substantial retopology, modification, and hand or pipeline texturing is part of making them production assets, not a substitute for a clean license.
+
+### 7.3 Agent-Accessible Rigged Character Databases
+Databases such as OpenGame GCD ([https://opengame.io/gcd](https://opengame.io/gcd), MCP [https://characters.opengame.io/mcp](https://characters.opengame.io/mcp)) provide thousands of free rigged GLB and FBX characters and retargetable animations for rapid prototyping and crowd variety. OpenGame states the characters are free to use in games you sell, with no credit required, and that you must not redistribute the characters or animations, including inside a package, library, or asset pack. The remote MCP server needs no API key.
+
+Two production rules:
+
+1. **Budget and grade the mesh.** Raw AI-generated characters often arrive around 150k to 200k triangles. Decimate them to about 35k to 55k triangles at LOD0, and to 6k or fewer at LOD2 and LOD3. Color-grade albedo so the cast matches scene albedo discipline. Inspect the actual 3D file, not only the 2D turnaround: faces and fingers on the mesh can be softer than the preview.
+2. **Isolate AI-generated content.** Keep AI-generated assets in a dedicated content folder. Shipping them triggers the storefront Pre-Generated AI Content Disclosure on platforms such as Steam. Record the source and license of every imported character so disclosure and territory checks stay auditable.
+
+Use these databases for prototypes, enemies, and crowd variety. For close-up heroes, prefer the zero-disclosure path in 7.1 unless the generated mesh has been inspected, budgeted, graded, and accepted with disclosure.
