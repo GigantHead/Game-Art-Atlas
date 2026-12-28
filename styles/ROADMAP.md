@@ -1,6 +1,6 @@
 # Art Style Roadmap
 
-Game Art Atlas starts with two battle-tested guides (**Stylized NPR 3D** and **Handcrafted 2D Canvas**) and expands toward a full interactive library of distinct game art styles. Each planned entry follows [`STYLE-TEMPLATE.md`](STYLE-TEMPLATE.md) and pairs pinnacle benchmark breakdowns with concrete implementation recipes and differentiation levers.
+Game Art Atlas includes three battle-tested live guides (**Stylized NPR 3D**, **Handcrafted 2D Canvas**, and **Photoreal & Historical 3D**) and expands toward a full interactive library of distinct game art styles. Each planned entry follows [`STYLE-TEMPLATE.md`](STYLE-TEMPLATE.md) and pairs pinnacle benchmark breakdowns with concrete implementation recipes and differentiation levers.
 
 ## Planned Styles
 
@@ -33,3 +33,9 @@ Game Art Atlas starts with two battle-tested guides (**Stylized NPR 3D** and **H
 - **Pinnacle Benchmarks:** *INSIDE*, *Limbo*, *GRIS*, *Alto's Odyssey*, *Hollow Knight* (layered foreground framing)
 - **Core Focus:** Extreme value economy, multi-plane parallax fog, rim-lit focal silhouettes, sparse accent color reserved strictly for interactive cues, and environmental storytelling through scale.
 - **Differentiation Levers:** Watercolor wash skies (*GRIS*) vs. monochrome volumetric fog (*INSIDE*) vs. warm desert dusk gradients (*Alto*).
+
+## Live Guides
+
+- [**Stylized NPR 3D**](stylized-npr-3d.md): Hard cel-shaded ramps, cool hue-shifted shadows, selective ink hulls, and stepped timing.
+- [**Handcrafted 2D Canvas**](handcrafted-2d-canvas.md): 3-band value separation, pre-baked tactile atlases, warm quarter-res bloom, and 2x native DPR.
+- [**Photoreal & Historical 3D**](photoreal-realistic-3d.md): Physical UE5 lighting, cinema lens optics, Nanite photogrammetry, weighty melee motion, 3-ring crowd choreography, MetaSounds foley, and 60/120 fps performance engineering.
