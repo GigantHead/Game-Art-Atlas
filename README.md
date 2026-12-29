@@ -27,6 +27,7 @@ Inside the interactive atlas:
 ### Craft Playbooks (`guides/`)
 - [`guides/ai-visual-iteration-playbook.md`](guides/ai-visual-iteration-playbook.md): Push/Kill/Leave Alone revision loops, the 200% plastic check, fresh-eyes defect passes, shared timing, AI visual blind spots, and the AAA rendering upgrade pass.
 - [`guides/game-feel-and-visual-feedback.md`](guides/game-feel-and-visual-feedback.md): Tactile feedback, hitstop, anticipation, follow-through, readable motion, and camera restraint.
+- [`guides/browser-3d-60fps-craft.md`](guides/browser-3d-60fps-craft.md): Low-cost 60 fps browser 3D craft: roughness breakup, baked AO and HDR environment lighting, contact-driven surface feedback, and camera blur restraint.
 
 ### Visual Lint Tools & Critic Rubrics (`tools/`)
 Zero-dependency Node.js ESM CLI linters that catch common visual regressions before they reach a build, paired with blind A/B art-director rubrics. See [`tools/README.md`](tools/README.md) for full rule tables and options.
