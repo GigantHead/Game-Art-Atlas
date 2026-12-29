@@ -460,6 +460,13 @@ Start with: Up to 10 to 15 degrees wider
 Take care: Let players switch it off. Changing the lens causes motion sickness for some.
 Effort: minutes
 
+### Camera inertia, blur kept in check
+Feels like: The camera has a little weight, and the thing you aim at stays sharp.
+Build: Ease the camera toward its target with subtle inertia, using frame-rate-safe smoothing. On realistic and PBR 3D, filmic or ACES tone mapping is a fine default. Keep velocity-based motion blur and depth of field very subtle, optional, or off by default in fast, readability-first games. Low-cost browser 3D material, lighting, and contact-feedback notes are in [browser-3d-60fps-craft.md](browser-3d-60fps-craft.md).
+Start with: Small follow lag, blur off on phones and integrated GPUs
+Take care: Inertia must not lag the player, threats, or aim point out of view. Give blur a setting that goes to zero. Do not use ACES on stylized NPR 3D.
+Effort: minutes
+
 ## Sound
 Half the feel, often built in the last week.
 
