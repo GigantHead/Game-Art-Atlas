@@ -70,3 +70,10 @@ Take screenshots from the same spot before and after, compare them, and keep goi
 - Keep 60 fps real-time frame pacing intact; drop or scale expensive effects before letting frame time slip.
 - Keep bloom and velocity-based motion blur toggleable or zero-able under accessibility/comfort controls.
 - Watch for over-eager reflections (such as soaking an entire dry street into a mirror) and verify same-angle before/after screenshots at phone size.
+
+## 7. 3D Character Sourcing, Licensing, and Storefront Disclosure
+Before an image-to-3D tool or a free character database enters a commercial build, check the license territory, redistribution limits, and storefront AI disclosure. Full sourcing rules live in [Photoreal & Historical 3D](../styles/photoreal-realistic-3d.md), section 7.
+
+- **Zero-disclosure heroes:** Photoreal face and body generators such as MetaHuman Creator, plus hand-authored or scanned modular armor and PBR scans (for example Epic's free Paragon characters and Quixel Megascans on Fab, without using the Paragon trademark in marketing), do not by themselves require a Pre-Generated AI disclosure.
+- **Territory traps:** The Tencent Hunyuan3D 2.0 and 2.1 Community Licenses exclude the European Union, the United Kingdom, and South Korea, and the 2.1 terms extend that limit to Outputs. Prefer MIT-licensed alternatives such as Microsoft TRELLIS.2 or TripoSG, and only as rigid prop or armor sculpt bases that are retopologized and re-textured with scanned PBR maps.
+- **Rigged databases:** OpenGame GCD ([https://opengame.io/gcd](https://opengame.io/gcd), MCP [https://characters.opengame.io/mcp](https://characters.opengame.io/mcp)) is useful for prototypes and crowds. Decimate raw 150k to 200k triangle characters to about 35k to 55k at LOD0 and 6k or fewer at LOD2 and LOD3, grade albedo to the scene, keep AI-generated files in a dedicated folder, and expect Steam Pre-Generated AI Content Disclosure if they ship. Do not redistribute the raw character files as an asset pack.

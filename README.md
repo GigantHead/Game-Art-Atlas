@@ -21,6 +21,7 @@ Inside the interactive atlas:
 | --- | --- | --- | --- |
 | **Stylized NPR 3D** | 3D (WebGL / Three.js) | *The Wind Waker*, *Cuphead* (in 3D), *Guilty Gear Xrd/Strive*, *Breath of the Wild*, *Hi-Fi Rush*, *Sable* | [`styles/stylized-npr-3d.md`](styles/stylized-npr-3d.md) |
 | **Handcrafted 2D Canvas** | 2D (HTML5 Canvas) | *Hades*, *Bastion*, *Okami*, *Nine Sols*, *Balatro*, *Shatter* | [`styles/handcrafted-2d-canvas.md`](styles/handcrafted-2d-canvas.md) |
+| **Photoreal & Historical 3D** | 3D (Unreal Engine 5) | *Kingdom Come: Deliverance II*, *Hellblade II*, *Demon's Souls (PS5)*, *A Plague Tale: Requiem*, *Chivalry 2*, *For Honor*, *Bodycam* (optics) | [`styles/photoreal-realistic-3d.md`](styles/photoreal-realistic-3d.md) |
 | **Planned Styles** | 2D & 3D | High-Bit Pixel Art, PS1/N64 Retro 3D, Painted Isometric Diorama, Halftone Ink 3D, Stop-Motion Clay, Atmospheric Silhouette | [`styles/ROADMAP.md`](styles/ROADMAP.md) |
 
 ### Craft Playbooks (`guides/`)

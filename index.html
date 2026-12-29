@@ -526,7 +526,7 @@
         An interactive encyclopedia of game art styles, pinnacle benchmark games, differentiation levers, anti-AI-slop playbooks, and zero-dependency visual lint tools. Built to help developers move past flat prototypes and generic defaults.
       </p>
       <div class="hero-stats">
-        <div class="stat-pill"><strong>2</strong> Live Style Guides (2D &amp; 3D)</div>
+        <div class="stat-pill"><strong>3</strong> Live Style Guides (2D &amp; 3D)</div>
         <div class="stat-pill"><strong>6</strong> Planned Styles on Roadmap</div>
         <div class="stat-pill"><strong>2</strong> Zero-Dependency CLI Linters</div>
         <div class="stat-pill"><strong>2</strong> Live Canvas Craft Labs</div>
@@ -541,7 +541,7 @@
           <p class="sec-desc">Filter by dimension or status, then select any style card to inspect its pinnacle benchmarks, 5-second visual DNA, and differentiation recipes.</p>
         </div>
         <div class="filter-bar" id="style-filters" role="group" aria-label="Filter art styles">
-          <button class="btn active" data-filter="all">All (8)</button>
+          <button class="btn active" data-filter="all">All (9)</button>
           <button class="btn" data-filter="2D">2D</button>
           <button class="btn" data-filter="3D">3D</button>
           <button class="btn" data-filter="live">Live Guides</button>
@@ -756,6 +756,42 @@
             { label: "Read Full 2D Canvas Guide", href: "styles/handcrafted-2d-canvas.md", primary: true },
             { label: "2D Canvas Linter", href: "tools/canvas2d_visual_lint.mjs", primary: false },
             { label: "5-Second Critic Rubric", href: "tools/canvas2d-critic-rubric.md", primary: false }
+          ]
+        },
+        {
+          id: "photoreal-realistic-3d",
+          name: "Photoreal & Historical 3D",
+          dimension: "3D",
+          status: "live",
+          tagline: "Physical UE5 lighting, cinema lens optics, Nanite photogrammetry, weighty melee motion, and 60/120 fps craft.",
+          swatches: ["#14181e", "#36414d", "#6e7780", "#b8743b", "#e8c488"],
+          benchmarks: [
+            "Kingdom Come: Deliverance II (daylight atmospheric honesty, weathered historical cloth/steel, grounded proportions)",
+            "Senua's Saga: Hellblade II & Demon's Souls PS5 (cinema lens optics, chamfered Nanite stone, fire-on-steel speculars)",
+            "A Plague Tale: Requiem & Ghost of Tsushima (warm fire vs cool dusk bounce, backlit smoke silhouettes, diegetic cues)",
+            "Chivalry 2, For Honor & Bodycam optics (0.5s role silhouettes, weighty 3-phase melee, physical EV100 exposure without fisheye)"
+          ],
+          dna: [
+            "Physical Light & Optics: SkyAtmosphere + Real Time Capture SkyLight + Lumen High + VSM, 35 to 40 mm lens (60 to 62 deg FOV), clamped EV100 auto-exposure, subtle grain and shutter blur.",
+            "Material Honesty: Full-chroma Nanite photogrammetry scans, 1.0 normals, anisotropic forged steel (Metallic 0.95 to 1.0, Anisotropy 0.35 to 0.60), DBuffer grime decals, and zero-particle puddle ripples.",
+            "Weighty Motion & Crowd Craft: Motion Matching + Control Rig Foot IK, 3-phase AnimNotifyState strikes, synchronized attacker/victim/camera hitstop, 3-Ring CrowdDirector with Morale Shock flinches.",
+            "Acoustic & Performance Discipline: Pooled 3D MetaSounds foley, 1 unified USkeletalMeshComponent per character, Custom Primitive Data instead of MID bloat, TSR (67 to 75%), and fixed-step alpha interpolation."
+          ],
+          differentiation: [
+            "Anchor armor and masonry to one specific historical era and region (e.g., late-15th-century fluted steel or rain-soaked coastal slate) instead of generic fantasy kits.",
+            "Shift the lighting script away from flat noon sun toward cold amber dusk, post-storm wet cobbles, or backlit smoke archways.",
+            "Replace floating HUD text telegraphs with physical guard silhouettes, blade glints, visor breathing, and spatialized flank audio."
+          ],
+          antiSlop: [
+            "Fake shadowless fill lights and flat locked exposure that flatten forged steel into matte gray clay.",
+            "Destructive PBR shaders overwriting photogrammetry chroma, crushing normals below 1.0, or dragging steel metalness into plastic.",
+            "Spawning dozens of movable static-mesh components and hundreds of live MIDs per character instead of consolidating to 1 USkeletalMeshComponent.",
+            "Shipping generated 3D characters without checking license territory, mesh budget, and storefront Pre-Generated AI disclosure."
+          ],
+          links: [
+            { label: "Read Full Photoreal 3D Guide", href: "styles/photoreal-realistic-3d.md", primary: true },
+            { label: "AI Iteration Playbook", href: "guides/ai-visual-iteration-playbook.md", primary: false },
+            { label: "Game Feel & Feedback Guide", href: "guides/game-feel-and-visual-feedback.md", primary: false }
           ]
         },
         {
